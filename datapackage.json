@@ -1,0 +1,1436 @@
+{
+  "name": "world-port-index",
+  "title": "World Port Index: 3,800 Ports Worldwide",
+  "description": "Of the 3,800 ports in the US government's World Port Index, only 174 are large and more than half are very small; about one in six is in the United States. Location, size and harbour type for every port in NGA's Pub 150, with depths, maximum ship size, facilities and services where known; a snapshot of September 2026.",
+  "status": "enriched",
+  "version": "2026.12.0",
+  "keywords": [
+    "world port index",
+    "list of ports in the world",
+    "seaports by country",
+    "ports with coordinates",
+    "port locations latitude longitude",
+    "UN/LOCODE ports",
+    "port channel depth",
+    "harbour size",
+    "NGA Pub 150",
+    "maritime ports database",
+    "container ports list",
+    "oil terminals list"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain in the United States: a work of the US federal government (National Geospatial-Intelligence Agency), not subject to copyright under 17 U.S.C. 105",
+      "path": "https://www.law.cornell.edu/uscode/text/17/105"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NGA Maritime Safety Information, World Port Index (Pub 150): UpdatedPub150.csv",
+      "path": "https://msi.nga.mil/api/publications/download?type=view&key=16920959%2FSFH00000%2FUpdatedPub150.csv"
+    },
+    {
+      "title": "The same file as captured by the Internet Archive on 29 September 2026 (the copy used here)",
+      "path": "https://web.archive.org/web/20260929232408/https://msi.nga.mil/api/publications/download?type=view&key=16920959%2FSFH00000%2FUpdatedPub150.csv"
+    },
+    {
+      "title": "NGA, World Port Index: Explanation of Data Fields",
+      "path": "https://msi.nga.mil/api/publications/download?key=16920959/SFH00000/WPI_Explanation_of_Data_Fields.pdf&type=view"
+    },
+    {
+      "title": "NGA, World Port Index page",
+      "path": "https://msi.nga.mil/Publications/WPI"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-09-29"
+  },
+  "resources": [
+    {
+      "path": "data/ports.csv",
+      "name": "ports",
+      "title": "World Port Index: one row per port",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "wpi_number",
+            "title": "World Port Index Number",
+            "type": "integer",
+            "description": "World Port Index number, NGA's identifier for the port. Two numbers appear twice in the source (400 for two spellings of Seydisfjordur, Iceland; 46135 for Escravos Oil Terminal and Lekki, Nigeria); both rows are kept."
+          },
+          {
+            "name": "region",
+            "title": "Region Name",
+            "type": "string",
+            "description": "NGA's geographic region and its region number, as published (for example 'Japan -- 61100')."
+          },
+          {
+            "name": "port_name",
+            "title": "Main Port Name",
+            "type": "string",
+            "description": "Main port name as NGA lists it (often a transliteration, for example 'Piraievs' for Piraeus)."
+          },
+          {
+            "name": "alternate_name",
+            "title": "Alternate Port Name",
+            "type": "string",
+            "description": "Alternate port name, where NGA gives one."
+          },
+          {
+            "name": "unlocode",
+            "title": "UN/LOCODE",
+            "type": "string",
+            "description": "UN/LOCODE for the port as NGA gives it, usually the country code, a space and three characters. Blank for 459 ports; six values are incomplete or malformed in the source (for example 'LB' for Selaata) and are kept as published."
+          },
+          {
+            "name": "country",
+            "title": "Country",
+            "type": "string",
+            "description": "Country or territory name (the source calls this column 'Country Code' but it holds names)."
+          },
+          {
+            "name": "world_water_body",
+            "title": "World Water Body",
+            "type": "string",
+            "description": "Ocean or sea the port lies on; several are separated by '; '."
+          },
+          {
+            "name": "iho_s130_sea_area",
+            "title": "IHO S-130 Sea Area",
+            "type": "string",
+            "description": "Sea area under IHO standard S-130, where given."
+          },
+          {
+            "name": "sailing_directions",
+            "title": "Sailing Direction or Publication",
+            "type": "string",
+            "description": "Sailing Directions or Coast Pilot volume that describes the port."
+          },
+          {
+            "name": "publication_link",
+            "title": "Publication Link",
+            "type": "string",
+            "description": "Link to that publication."
+          },
+          {
+            "name": "standard_nautical_chart",
+            "title": "Standard Nautical Chart",
+            "type": "string",
+            "description": "Number of NGA's best-scale nautical chart for the port (trailing '.0' removed)."
+          },
+          {
+            "name": "enc_s57",
+            "title": "IHO S-57 Electronic Navigational Chart",
+            "type": "string",
+            "description": "IHO S-57 electronic navigational chart cell names."
+          },
+          {
+            "name": "enc_s101",
+            "title": "IHO S-101 Electronic Navigational Chart",
+            "type": "string",
+            "description": "IHO S-101 electronic navigational chart cell names."
+          },
+          {
+            "name": "digital_nautical_chart",
+            "title": "Digital Nautical Chart",
+            "type": "string",
+            "description": "Digital Nautical Chart cells covering the port."
+          },
+          {
+            "name": "tidal_range_m",
+            "title": "Tidal Range (m)",
+            "type": "number",
+            "description": "Mean tidal range in metres (NGA substitutes the mean rise where the range is not available). 0 is kept as published and can mean no tide or no value."
+          },
+          {
+            "name": "entrance_width_m",
+            "title": "Entrance Width (m)",
+            "type": "number",
+            "description": "Maximum width of the entrance in metres, which NGA gives where the entrance is restricted. Blank where the source has 0; a blank does not establish that the entrance is unrestricted."
+          },
+          {
+            "name": "channel_depth_m",
+            "title": "Channel Depth (m)",
+            "type": "number",
+            "description": "Channel Depth in metres. Blank where the source has 0, which we read as no value."
+          },
+          {
+            "name": "anchorage_depth_m",
+            "title": "Anchorage Depth (m)",
+            "type": "number",
+            "description": "Anchorage Depth in metres. Blank where the source has 0, which we read as no value."
+          },
+          {
+            "name": "cargo_pier_depth_m",
+            "title": "Cargo Pier Depth (m)",
+            "type": "number",
+            "description": "Cargo Pier Depth in metres. Blank where the source has 0, which we read as no value."
+          },
+          {
+            "name": "oil_terminal_depth_m",
+            "title": "Oil Terminal Depth (m)",
+            "type": "number",
+            "description": "Oil Terminal Depth in metres. Blank where the source has 0, which we read as no value."
+          },
+          {
+            "name": "lng_terminal_depth_m",
+            "title": "Liquified Natural Gas Terminal Depth (m)",
+            "type": "number",
+            "description": "Liquified Natural Gas Terminal Depth in metres. Blank where the source has 0, which we read as no value."
+          },
+          {
+            "name": "maximum_vessel_length_m",
+            "title": "Maximum Vessel Length (m)",
+            "type": "number",
+            "description": "Maximum Vessel Length in metres. Blank where the source has 0, which we read as no value."
+          },
+          {
+            "name": "maximum_vessel_beam_m",
+            "title": "Maximum Vessel Beam (m)",
+            "type": "number",
+            "description": "Maximum Vessel Beam in metres. Blank where the source has 0, which we read as no value."
+          },
+          {
+            "name": "maximum_vessel_draft_m",
+            "title": "Maximum Vessel Draft (m)",
+            "type": "number",
+            "description": "Maximum Vessel Draft in metres. Blank where the source has 0, which we read as no value."
+          },
+          {
+            "name": "offshore_maximum_vessel_length_m",
+            "title": "Offshore Maximum Vessel Length (m)",
+            "type": "number",
+            "description": "Offshore Maximum Vessel Length in metres. Blank where the source has 0, which we read as no value."
+          },
+          {
+            "name": "offshore_maximum_vessel_beam_m",
+            "title": "Offshore Maximum Vessel Beam (m)",
+            "type": "number",
+            "description": "Offshore Maximum Vessel Beam in metres. Blank where the source has 0, which we read as no value."
+          },
+          {
+            "name": "offshore_maximum_vessel_draft_m",
+            "title": "Offshore Maximum Vessel Draft (m)",
+            "type": "number",
+            "description": "Offshore Maximum Vessel Draft in metres. Blank where the source has 0, which we read as no value."
+          },
+          {
+            "name": "harbor_size",
+            "title": "Harbor Size",
+            "type": "string",
+            "description": "NGA's harbour size class: Large, Medium, Small or Very Small, based on area, facilities and wharf space together. Blank where not classed.",
+            "constraints": {
+              "enum": [
+                "Large",
+                "Medium",
+                "Small",
+                "Very Small"
+              ]
+            }
+          },
+          {
+            "name": "harbor_type",
+            "title": "Harbor Type",
+            "type": "string",
+            "description": "Harbour type, for example Coastal (Natural) or River (Basins).",
+            "constraints": {
+              "enum": [
+                "Canal or Lake",
+                "Coastal (Breakwater)",
+                "Coastal (Natural)",
+                "Coastal (Tide Gates)",
+                "Open Roadstead",
+                "River (Basins)",
+                "River (Natural)",
+                "River (Tide Gates)",
+                "Typhoon Harbor"
+              ]
+            }
+          },
+          {
+            "name": "harbor_use",
+            "title": "Harbor Use",
+            "type": "string",
+            "description": "Main use where known: Cargo, Fishing, Ferry or Military; mostly Unknown.",
+            "constraints": {
+              "enum": [
+                "Cargo",
+                "Ferry",
+                "Fishing",
+                "Military",
+                "Unknown"
+              ]
+            }
+          },
+          {
+            "name": "shelter_afforded",
+            "title": "Shelter Afforded",
+            "type": "string",
+            "description": "Shelter Afforded, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "Excellent",
+                "Fair",
+                "Good",
+                "None",
+                "Poor",
+                "Unknown"
+              ]
+            }
+          },
+          {
+            "name": "entrance_restriction_tide",
+            "title": "Entrance Restriction - Tide",
+            "type": "string",
+            "description": "Entrance Restriction - Tide: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "entrance_restriction_heavy_swell",
+            "title": "Entrance Restriction - Heavy Swell",
+            "type": "string",
+            "description": "Entrance Restriction - Heavy Swell: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "entrance_restriction_ice",
+            "title": "Entrance Restriction - Ice",
+            "type": "string",
+            "description": "Entrance Restriction - Ice: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "entrance_restriction_other",
+            "title": "Entrance Restriction - Other",
+            "type": "string",
+            "description": "Entrance Restriction - Other: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "overhead_limits",
+            "title": "Overhead Limits",
+            "type": "string",
+            "description": "Overhead Limits: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "underkeel_clearance_management_system",
+            "title": "Underkeel Clearance Management System",
+            "type": "string",
+            "description": "Underkeel Clearance Management System, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "Dynamic",
+                "None",
+                "Static",
+                "Unknown"
+              ]
+            }
+          },
+          {
+            "name": "good_holding_ground",
+            "title": "Good Holding Ground",
+            "type": "string",
+            "description": "Good Holding Ground: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "turning_area",
+            "title": "Turning Area",
+            "type": "string",
+            "description": "Turning Area: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "port_security",
+            "title": "Port Security",
+            "type": "string",
+            "description": "Port Security: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "estimated_time_of_arrival_message",
+            "title": "Estimated Time of Arrival Message",
+            "type": "string",
+            "description": "Estimated Time of Arrival Message: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "quarantine_pratique",
+            "title": "Quarantine - Pratique",
+            "type": "string",
+            "description": "Quarantine - Pratique: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "quarantine_sanitation",
+            "title": "Quarantine - Sanitation",
+            "type": "string",
+            "description": "Quarantine - Sanitation: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "quarantine_other",
+            "title": "Quarantine - Other",
+            "type": "string",
+            "description": "Quarantine - Other: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "traffic_separation_scheme",
+            "title": "Traffic Separation Scheme",
+            "type": "string",
+            "description": "Traffic Separation Scheme: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "vessel_traffic_service",
+            "title": "Vessel Traffic Service",
+            "type": "string",
+            "description": "Vessel Traffic Service: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "first_port_of_entry",
+            "title": "First Port of Entry",
+            "type": "string",
+            "description": "First Port of Entry: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "us_representative",
+            "title": "US Representative",
+            "type": "string",
+            "description": "US Representative: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "pilotage_compulsory",
+            "title": "Pilotage - Compulsory",
+            "type": "string",
+            "description": "Pilotage - Compulsory: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "pilotage_available",
+            "title": "Pilotage - Available",
+            "type": "string",
+            "description": "Pilotage - Available: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "pilotage_local_assistance",
+            "title": "Pilotage - Local Assistance",
+            "type": "string",
+            "description": "Pilotage - Local Assistance: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "pilotage_advisable",
+            "title": "Pilotage - Advisable",
+            "type": "string",
+            "description": "Pilotage - Advisable: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "tugs_salvage",
+            "title": "Tugs - Salvage",
+            "type": "string",
+            "description": "Tugs - Salvage: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "tugs_assistance",
+            "title": "Tugs - Assistance",
+            "type": "string",
+            "description": "Tugs - Assistance: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "communications_telephone",
+            "title": "Communications - Telephone",
+            "type": "string",
+            "description": "Communications - Telephone: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "communications_telefax",
+            "title": "Communications - Telefax",
+            "type": "string",
+            "description": "Communications - Telefax: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "communications_radio",
+            "title": "Communications - Radio",
+            "type": "string",
+            "description": "Communications - Radio: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "communications_radiotelephone",
+            "title": "Communications - Radiotelephone",
+            "type": "string",
+            "description": "Communications - Radiotelephone: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "communications_airport",
+            "title": "Communications - Airport",
+            "type": "string",
+            "description": "Communications - Airport: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "communications_rail",
+            "title": "Communications - Rail",
+            "type": "string",
+            "description": "Rail connection at the port or nearby: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "search_and_rescue",
+            "title": "Search and Rescue",
+            "type": "string",
+            "description": "Search and Rescue: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "navarea",
+            "title": "NAVAREA",
+            "type": "string",
+            "description": "NAVAREA (IMO/IHO worldwide navigational warning area) as a Roman numeral."
+          },
+          {
+            "name": "facilities_wharves",
+            "title": "Facilities - Wharves",
+            "type": "string",
+            "description": "Facilities - Wharves: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_anchorage",
+            "title": "Facilities - Anchorage",
+            "type": "string",
+            "description": "Facilities - Anchorage: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_dangerous_cargo_anchorage",
+            "title": "Facilities - Dangerous Cargo Anchorage",
+            "type": "string",
+            "description": "Facilities - Dangerous Cargo Anchorage: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_med_mooring",
+            "title": "Facilities - Med Mooring",
+            "type": "string",
+            "description": "Facilities - Med Mooring: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_beach_mooring",
+            "title": "Facilities - Beach Mooring",
+            "type": "string",
+            "description": "Facilities - Beach Mooring: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_ice_mooring",
+            "title": "Facilities - Ice Mooring",
+            "type": "string",
+            "description": "Facilities - Ice Mooring: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_ro_ro",
+            "title": "Facilities - Ro-Ro",
+            "type": "string",
+            "description": "Facilities - Ro-Ro: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_solid_bulk",
+            "title": "Facilities - Solid Bulk",
+            "type": "string",
+            "description": "Facilities - Solid Bulk: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_liquid_bulk",
+            "title": "Facilities - Liquid Bulk",
+            "type": "string",
+            "description": "Facilities - Liquid Bulk: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_container",
+            "title": "Facilities - Container",
+            "type": "string",
+            "description": "Facilities - Container: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_breakbulk",
+            "title": "Facilities - Breakbulk",
+            "type": "string",
+            "description": "Facilities - Breakbulk: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_oil_terminal",
+            "title": "Facilities - Oil Terminal",
+            "type": "string",
+            "description": "Facilities - Oil Terminal: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_lng_terminal",
+            "title": "Facilities - LNG Terminal",
+            "type": "string",
+            "description": "Facilities - LNG Terminal: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "facilities_other",
+            "title": "Facilities - Other",
+            "type": "string",
+            "description": "Facilities - Other: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "medical_facilities",
+            "title": "Medical Facilities",
+            "type": "string",
+            "description": "Medical Facilities: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "garbage_disposal",
+            "title": "Garbage Disposal",
+            "type": "string",
+            "description": "Garbage Disposal: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "chemical_holding_tank_disposal",
+            "title": "Chemical Holding Tank Disposal",
+            "type": "string",
+            "description": "Chemical Holding Tank Disposal: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "degaussing",
+            "title": "Degaussing",
+            "type": "string",
+            "description": "Degaussing: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "dirty_ballast_disposal",
+            "title": "Dirty Ballast Disposal",
+            "type": "string",
+            "description": "Dirty Ballast Disposal: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "cranes_fixed",
+            "title": "Cranes - Fixed",
+            "type": "string",
+            "description": "Cranes - Fixed: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "cranes_mobile",
+            "title": "Cranes - Mobile",
+            "type": "string",
+            "description": "Cranes - Mobile: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "cranes_floating",
+            "title": "Cranes - Floating",
+            "type": "string",
+            "description": "Cranes - Floating: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "cranes_container",
+            "title": "Cranes Container",
+            "type": "string",
+            "description": "Cranes Container: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "lifts_100_plus_tons",
+            "title": "Lifts - 100+ Tons",
+            "type": "string",
+            "description": "Lifts - 100+ Tons: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "lifts_50_100_tons",
+            "title": "Lifts - 50-100 Tons",
+            "type": "string",
+            "description": "Lifts - 50-100 Tons: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "lifts_25_49_tons",
+            "title": "Lifts - 25-49 Tons",
+            "type": "string",
+            "description": "Lifts - 25-49 Tons: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "lifts_0_24_tons",
+            "title": "Lifts - 0-24 Tons",
+            "type": "string",
+            "description": "Lifts - 0-24 Tons: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "services_longshoremen",
+            "title": "Services - Longshoremen",
+            "type": "string",
+            "description": "Services - Longshoremen: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "services_electricity",
+            "title": "Services - Electricity",
+            "type": "string",
+            "description": "Services - Electricity: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "services_steam",
+            "title": "Services - Steam",
+            "type": "string",
+            "description": "Services -Steam: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "services_navigation_equipment",
+            "title": "Services - Navigation Equipment",
+            "type": "string",
+            "description": "Services - Navigation Equipment: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "services_electrical_repair",
+            "title": "Services - Electrical Repair",
+            "type": "string",
+            "description": "Services - Electrical Repair: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "services_ice_breaking",
+            "title": "Services - Ice Breaking",
+            "type": "string",
+            "description": "Services - Ice Breaking: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "services_diving",
+            "title": "Services - Diving",
+            "type": "string",
+            "description": "Services -Diving: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "supplies_provisions",
+            "title": "Supplies - Provisions",
+            "type": "string",
+            "description": "Supplies - Provisions: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "supplies_potable_water",
+            "title": "Supplies - Potable Water",
+            "type": "string",
+            "description": "Supplies - Potable Water: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "supplies_fuel_oil",
+            "title": "Supplies - Fuel Oil",
+            "type": "string",
+            "description": "Supplies - Fuel Oil: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "supplies_diesel_oil",
+            "title": "Supplies - Diesel Oil",
+            "type": "string",
+            "description": "Supplies - Diesel Oil: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "supplies_aviation_fuel",
+            "title": "Supplies - Aviation Fuel",
+            "type": "string",
+            "description": "Supplies - Aviation Fuel: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "supplies_deck",
+            "title": "Supplies - Deck",
+            "type": "string",
+            "description": "Supplies - Deck: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "supplies_engine",
+            "title": "Supplies - Engine",
+            "type": "string",
+            "description": "Supplies - Engine: Yes, No or Unknown, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            }
+          },
+          {
+            "name": "repairs",
+            "title": "Repairs",
+            "type": "string",
+            "description": "Repairs, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "Emergency Only",
+                "Limited",
+                "Major",
+                "Moderate",
+                "None",
+                "Unknown"
+              ]
+            }
+          },
+          {
+            "name": "dry_dock",
+            "title": "Dry Dock",
+            "type": "string",
+            "description": "Dry Dock, as NGA reports it.",
+            "constraints": {
+              "enum": [
+                "Large",
+                "Medium",
+                "None",
+                "Small",
+                "Unknown"
+              ]
+            }
+          },
+          {
+            "name": "railway",
+            "title": "Railway",
+            "type": "string",
+            "description": "Marine railway (slipway) for hauling vessels out of the water, by size, as NGA reports it; not a land rail link (see communications_rail).",
+            "constraints": {
+              "enum": [
+                "Large",
+                "Medium",
+                "None",
+                "Small",
+                "Unknown"
+              ]
+            }
+          },
+          {
+            "name": "latitude",
+            "title": "Latitude",
+            "type": "number",
+            "description": "Latitude in decimal degrees, rounded to 6 decimals (under 0.1 m from the published value)."
+          },
+          {
+            "name": "longitude",
+            "title": "Longitude",
+            "type": "number",
+            "description": "Longitude in decimal degrees, rounded to 6 decimals (under 0.1 m from the published value)."
+          }
+        ],
+        "primaryKey": [
+          "wpi_number",
+          "port_name"
+        ]
+      }
+    },
+    {
+      "path": "data/ports-by-country.csv",
+      "name": "ports-by-country",
+      "title": "Number of ports by country and NGA size class",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory as named in the World Port Index."
+          },
+          {
+            "name": "ports",
+            "type": "integer",
+            "description": "Ports listed for the country."
+          },
+          {
+            "name": "large",
+            "type": "integer",
+            "description": "Of which classed Large."
+          },
+          {
+            "name": "medium",
+            "type": "integer",
+            "description": "Of which classed Medium."
+          },
+          {
+            "name": "small",
+            "type": "integer",
+            "description": "Of which classed Small."
+          },
+          {
+            "name": "very_small",
+            "type": "integer",
+            "description": "Of which classed Very Small."
+          },
+          {
+            "name": "size_not_given",
+            "type": "integer",
+            "description": "Of which with no size class."
+          }
+        ],
+        "primaryKey": [
+          "country"
+        ]
+      }
+    },
+    {
+      "path": "data/ports-by-size.csv",
+      "name": "ports-by-size",
+      "title": "Number of ports in each NGA size class",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "harbor_size",
+            "type": "string",
+            "description": "NGA size class (Large, Medium, Small, Very Small) or Not given.",
+            "constraints": {
+              "enum": [
+                "Large",
+                "Medium",
+                "Small",
+                "Very Small",
+                "Not given"
+              ]
+            }
+          },
+          {
+            "name": "ports",
+            "type": "integer",
+            "description": "Number of ports in the class."
+          },
+          {
+            "name": "share_pct",
+            "type": "number",
+            "description": "Share of all 3,807 ports, percent, 1 decimal."
+          }
+        ],
+        "primaryKey": [
+          "harbor_size"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "ports-by-country",
+      "title": "About one in six ports in the World Port Index is in the United States",
+      "description": "Number of ports in the World Port Index for the 15 countries with the most. The United States has 666 of the 3,800, more than Canada and the UK together. The index includes ports by NGA's own selection criteria, so the counts are not a ranking of shipping capacity: China has 66.",
+      "resourceName": "ports-by-country",
+      "specType": "plot",
+      "spec": {
+        "height": 420,
+        "marginLeft": 120,
+        "x": {
+          "grid": true,
+          "label": "Ports in the World Port Index"
+        },
+        "y": {
+          "label": null
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "ports",
+            "y": "country",
+            "fill": "#111827",
+            "sort": "-ports",
+            "filter": [
+              {
+                "field": "ports",
+                "gte": 57
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ports-by-size",
+      "title": "More than half the ports in the World Port Index are very small; fewer than 1 in 20 is large",
+      "description": "Ports in the World Port Index by NGA's size class, which weighs area, facilities and wharf space together. 174 of 3,807 ports are large and 2,109 very small.",
+      "resourceName": "ports-by-size",
+      "specType": "plot",
+      "spec": {
+        "height": 260,
+        "marginLeft": 90,
+        "x": {
+          "grid": true,
+          "label": "Number of ports"
+        },
+        "y": {
+          "label": null,
+          "domain": [
+            "Large",
+            "Medium",
+            "Small",
+            "Very Small",
+            "Not given"
+          ]
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "ports",
+            "y": "harbor_size",
+            "fill": "#111827"
+          }
+        ]
+      }
+    }
+  ]
+}
