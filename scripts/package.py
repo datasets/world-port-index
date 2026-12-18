@@ -66,7 +66,7 @@ pkg = {
                 "height": 420, "marginLeft": 120,
                 "x": {"grid": True, "label": "Ports in the World Port Index"},
                 "y": {"label": None},
-                "marks": [{"type": "barX", "x": "ports", "y": "country", "fill": "#111827", "sort": "-ports",
+                "marks": [{"type": "barX", "x": "ports", "y": "country", "fill": "#111827", "sort": "ports",
                            "filter": [{"field": "ports", "gte": 57}]}],
             },
         },

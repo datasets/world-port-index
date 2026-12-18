@@ -1388,7 +1388,7 @@
             "x": "ports",
             "y": "country",
             "fill": "#111827",
-            "sort": "-ports",
+            "sort": "ports",
             "filter": [
               {
                 "field": "ports",
